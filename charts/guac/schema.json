@@ -1018,6 +1018,11 @@
                     "type": "object",
                     "description": "custom labels for all resources",
                     "default": {}
+                },
+                "podAnnotations": {
+                    "type": "object",
+                    "description": "annotations to add to the pods of every GUAC workload",
+                    "default": {}
                 }
             }
         },

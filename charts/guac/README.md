@@ -256,6 +256,7 @@ This section contains parameters for configuring the different GUAC components.
 | `guac.collectorPublishToQueue`                                 | Whether to publish ingestion message to pubsub queue                                                                                           | `true`                                         |
 | `guac.blobAddr`                                                | gocloud connection string for blob store configured via https://gocloud.dev/howto/blob/                                                        | `undefined`                                    |
 | `guac.customLabels`                                            | Custom labels to apply to all GUAC resources                                                                                                   | `{}`                                           |
+| `guac.podAnnotations`                                           | Annotations to add to the pods of every GUAC workload                                                                                          | `{}`                                           |
 | `guac.additionalResources`                                     |                                                                                                                                                | `{}`                                           |
 
 ### nats

@@ -27,6 +27,10 @@ spec:
         {{- include "guac.labels" . | nindent 8 }}
         app.kubernetes.io/name: {{ .Values.guac.scorecardCertifier.name }}
         app.kubernetes.io/component: {{ .Values.guac.scorecardCertifier.name }}
+{{- with .Values.guac.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+{{- end }}
     spec:
       serviceAccountName: {{ .Values.guac.scorecardCertifier.name }}
       containers:

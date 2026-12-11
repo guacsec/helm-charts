@@ -27,6 +27,10 @@ spec:
         {{- include "guac.labels" . | nindent 8 }}
         app.kubernetes.io/name: {{ .Values.guac.visualizer.name }}
         app.kubernetes.io/component: {{ .Values.guac.visualizer.name }}
+{{- with .Values.guac.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+{{- end }}
     spec:
       containers:
       # workaround the problem that next.config.js can't set gql-addr dynamically

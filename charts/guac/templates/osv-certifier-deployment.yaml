@@ -27,6 +27,10 @@ spec:
         {{- include "guac.labels" . | nindent 8 }}
         app.kubernetes.io/name: {{ .Values.guac.osvCertifier.name }}
         app.kubernetes.io/component: {{ .Values.guac.osvCertifier.name }}
+{{- with .Values.guac.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+{{- end }}
     spec:
       serviceAccountName: {{ .Values.guac.osvCertifier.name }}
       containers:

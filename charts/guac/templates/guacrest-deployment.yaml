@@ -27,6 +27,10 @@ spec:
         {{- include "guac.labels" . | nindent 8 }}
         app.kubernetes.io/name: {{ .Values.guac.restApi.name }}
         app.kubernetes.io/component: {{ .Values.guac.restApi.name }}
+{{- with .Values.guac.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+{{- end }}
     spec:
       containers:
       - name: {{ .Values.guac.restApi.name }}

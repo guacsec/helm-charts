@@ -1,0 +1,215 @@
+# Copyright Kusari, Inc. and GUAC contributors
+# Licensed under the MIT license. See LICENSE file in the project root for details.
+suite: Pod Annotations on All Workloads tests
+templates:
+  - graphql-server-deployment.yaml
+  - guacrest-deployment.yaml
+  - ingestor-deployment.yaml
+  - collectsub-deployment.yaml
+  - oci-collector-deployment.yaml
+  - depsdev-collector-deployment.yaml
+  - osv-certifier-deployment.yaml
+  - cd-certifier-deployment.yaml
+  - visualizer-deployment.yaml
+  - scorecard-certifier-deployment.yaml
+
+tests:
+  - it: should add podAnnotations to the pod template of graphql-server-deployment.yaml
+    template: graphql-server-deployment.yaml
+    values:
+      - ./values_podannotations.yaml
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations.team
+          value: platform
+      - equal:
+          path: spec.template.metadata.annotations["prometheus.io/scrape"]
+          value: "true"
+
+  - it: should not add pod annotations to graphql-server-deployment.yaml by default
+    template: graphql-server-deployment.yaml
+    set:
+      guac.scorecardCertifier.enabled: true
+    asserts:
+      - notExists:
+          path: spec.template.metadata.annotations
+
+  - it: should add podAnnotations to the pod template of guacrest-deployment.yaml
+    template: guacrest-deployment.yaml
+    values:
+      - ./values_podannotations.yaml
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations.team
+          value: platform
+      - equal:
+          path: spec.template.metadata.annotations["prometheus.io/scrape"]
+          value: "true"
+
+  - it: should not add pod annotations to guacrest-deployment.yaml by default
+    template: guacrest-deployment.yaml
+    set:
+      guac.scorecardCertifier.enabled: true
+    asserts:
+      - notExists:
+          path: spec.template.metadata.annotations
+
+  - it: should add podAnnotations to the pod template of ingestor-deployment.yaml
+    template: ingestor-deployment.yaml
+    values:
+      - ./values_podannotations.yaml
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations.team
+          value: platform
+      - equal:
+          path: spec.template.metadata.annotations["prometheus.io/scrape"]
+          value: "true"
+
+  - it: should not add pod annotations to ingestor-deployment.yaml by default
+    template: ingestor-deployment.yaml
+    set:
+      guac.scorecardCertifier.enabled: true
+    asserts:
+      - notExists:
+          path: spec.template.metadata.annotations
+
+  - it: should add podAnnotations to the pod template of collectsub-deployment.yaml
+    template: collectsub-deployment.yaml
+    values:
+      - ./values_podannotations.yaml
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations.team
+          value: platform
+      - equal:
+          path: spec.template.metadata.annotations["prometheus.io/scrape"]
+          value: "true"
+
+  - it: should not add pod annotations to collectsub-deployment.yaml by default
+    template: collectsub-deployment.yaml
+    set:
+      guac.scorecardCertifier.enabled: true
+    asserts:
+      - notExists:
+          path: spec.template.metadata.annotations
+
+  - it: should add podAnnotations to the pod template of oci-collector-deployment.yaml
+    template: oci-collector-deployment.yaml
+    values:
+      - ./values_podannotations.yaml
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations.team
+          value: platform
+      - equal:
+          path: spec.template.metadata.annotations["prometheus.io/scrape"]
+          value: "true"
+
+  - it: should not add pod annotations to oci-collector-deployment.yaml by default
+    template: oci-collector-deployment.yaml
+    set:
+      guac.scorecardCertifier.enabled: true
+    asserts:
+      - notExists:
+          path: spec.template.metadata.annotations
+
+  - it: should add podAnnotations to the pod template of depsdev-collector-deployment.yaml
+    template: depsdev-collector-deployment.yaml
+    values:
+      - ./values_podannotations.yaml
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations.team
+          value: platform
+      - equal:
+          path: spec.template.metadata.annotations["prometheus.io/scrape"]
+          value: "true"
+
+  - it: should not add pod annotations to depsdev-collector-deployment.yaml by default
+    template: depsdev-collector-deployment.yaml
+    set:
+      guac.scorecardCertifier.enabled: true
+    asserts:
+      - notExists:
+          path: spec.template.metadata.annotations
+
+  - it: should add podAnnotations to the pod template of osv-certifier-deployment.yaml
+    template: osv-certifier-deployment.yaml
+    values:
+      - ./values_podannotations.yaml
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations.team
+          value: platform
+      - equal:
+          path: spec.template.metadata.annotations["prometheus.io/scrape"]
+          value: "true"
+
+  - it: should not add pod annotations to osv-certifier-deployment.yaml by default
+    template: osv-certifier-deployment.yaml
+    set:
+      guac.scorecardCertifier.enabled: true
+    asserts:
+      - notExists:
+          path: spec.template.metadata.annotations
+
+  - it: should add podAnnotations to the pod template of cd-certifier-deployment.yaml
+    template: cd-certifier-deployment.yaml
+    values:
+      - ./values_podannotations.yaml
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations.team
+          value: platform
+      - equal:
+          path: spec.template.metadata.annotations["prometheus.io/scrape"]
+          value: "true"
+
+  - it: should not add pod annotations to cd-certifier-deployment.yaml by default
+    template: cd-certifier-deployment.yaml
+    set:
+      guac.scorecardCertifier.enabled: true
+    asserts:
+      - notExists:
+          path: spec.template.metadata.annotations
+
+  - it: should add podAnnotations to the pod template of visualizer-deployment.yaml
+    template: visualizer-deployment.yaml
+    values:
+      - ./values_podannotations.yaml
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations.team
+          value: platform
+      - equal:
+          path: spec.template.metadata.annotations["prometheus.io/scrape"]
+          value: "true"
+
+  - it: should not add pod annotations to visualizer-deployment.yaml by default
+    template: visualizer-deployment.yaml
+    set:
+      guac.scorecardCertifier.enabled: true
+    asserts:
+      - notExists:
+          path: spec.template.metadata.annotations
+
+  - it: should add podAnnotations to the pod template of scorecard-certifier-deployment.yaml
+    template: scorecard-certifier-deployment.yaml
+    values:
+      - ./values_podannotations.yaml
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations.team
+          value: platform
+      - equal:
+          path: spec.template.metadata.annotations["prometheus.io/scrape"]
+          value: "true"
+
+  - it: should not add pod annotations to scorecard-certifier-deployment.yaml by default
+    template: scorecard-certifier-deployment.yaml
+    set:
+      guac.scorecardCertifier.enabled: true
+    asserts:
+      - notExists:
+          path: spec.template.metadata.annotations
