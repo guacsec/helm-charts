@@ -79,6 +79,17 @@ imagePullSecrets:
 ## @param guac.scorecardCertifier.serviceAccount.create - whether to create scorecardCertifier service account
 ## @param guac.scorecardCertifier.serviceAccount.annotations - Scorecard Certifier service account annotations
 ## @param guac.scorecardCertifier.resources - [map] resource requests or limits of the Scorecard Certifier deployment
+## @param guac.githubCollector.enabled String Whether to deploy GitHub Collector
+## @param guac.githubCollector.name String Name of the GitHub Collector component.
+## @param guac.githubCollector.annotations.reloader.stakater.com/auto [string] Boolean for deploying [stakater/Reloader] (https://github.com/stakater/Reloader)
+## @param guac.githubCollector.replicas Number of replicas for GitHub Collector deployment
+## @param guac.githubCollector.image.command Command for the GitHub Collector image.  It is not recommended to override this.
+## @param guac.githubCollector.env Environment variables for GitHub Collector. Note: GITHUB_TOKEN should be provided via secretKeyRef.
+## @param guac.githubCollector.nodeSelector - sets the node selector for where to run the deployment
+## @param guac.githubCollector.tolerations
+## @param guac.githubCollector.serviceAccount.create - whether to create githubCollector service account
+## @param guac.githubCollector.serviceAccount.annotations - GitHub Collector service account annotations
+## @param guac.githubCollector.resources - [map] resource requests or limits of the GitHub Collector deployment
 ## @param guac.ingestor.enabled String Whether to deploy Ingestor
 ## @param guac.ingestor.name String Name of the ingestor component.
 ## @param guac.ingestor.annotations.reloader.stakater.com/auto [string] Boolean for deploying [stakater/Reloader] (https://github.com/stakater/Reloader)
@@ -310,6 +321,36 @@ guac:
     # kubectl create secret generic github-token --from-literal=token=<your-github-token>
     env:
       - name: GITHUB_AUTH_TOKEN
+        valueFrom:
+          secretKeyRef:
+            name: github-token
+            key: token
+    nodeSelector: {}
+    tolerations: []
+    serviceAccount:
+      create: true
+      annotations: {}
+    resources: {}
+    #   requests:
+    #     cpu: "0.25"
+    #     memory: "0.5G"
+
+  githubCollector:
+    enabled: false
+    name: github-collector
+    annotations:
+      reloader.stakater.com/auto: "true"
+    replicas: 1
+    image:
+      # Runs in service-poll mode like the other collectors and takes its work from collectsub.
+      # To collect fixed targets, extend the command with flags and arguments, for example:
+      #   ['sh', '-c', '/opt/guac/guaccollect github --github-mode release https://github.com/<org>/<repo>/releases']
+      command: ['sh', '-c', '/opt/guac/guaccollect github']
+    # GITHUB_TOKEN is used to call the GitHub API. Create a Kubernetes secret with the token and reference it here.
+    # Example:
+    # kubectl create secret generic github-token --from-literal=token=<your-github-token>
+    env:
+      - name: GITHUB_TOKEN
         valueFrom:
           secretKeyRef:
             name: github-token
