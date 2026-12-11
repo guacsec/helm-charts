@@ -27,6 +27,10 @@ spec:
         {{- include "guac.labels" . | nindent 8 }}
         app.kubernetes.io/name: {{ .Values.guac.graphqlServer.name }}
         app.kubernetes.io/component: {{ .Values.guac.graphqlServer.name }}
+{{- with .Values.guac.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+{{- end }}
     spec:
       serviceAccountName: {{ .Values.guac.graphqlServer.name }}
 {{- if .Values.atlas.enabled }}
