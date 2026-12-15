@@ -343,8 +343,9 @@ guac:
     replicas: 1
     image:
       # Runs in service-poll mode like the other collectors and takes its work from collectsub.
-      # To collect fixed targets, extend the command with flags and arguments, for example:
-      #   ['sh', '-c', '/opt/guac/guaccollect github --github-mode release https://github.com/<org>/<repo>/releases']
+      # To collect fixed targets, turn off collectsub and polling (guaccollect ignores positional
+      # arguments while --use-csub is true) and add the targets, for example:
+      #   ['sh', '-c', '/opt/guac/guaccollect github --use-csub=false --service-poll=false --github-mode release https://github.com/<org>/<repo>/releases']
       command: ['sh', '-c', '/opt/guac/guaccollect github']
     # GITHUB_TOKEN is used to call the GitHub API. Create a Kubernetes secret with the token and reference it here.
     # Example:
