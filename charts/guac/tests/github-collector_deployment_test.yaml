@@ -1,0 +1,81 @@
+# Copyright Kusari, Inc. and GUAC contributors
+# Licensed under the MIT license. See LICENSE file in the project root for details.
+suite: GitHub Collector Deployment tests
+templates:
+  - github-collector-deployment.yaml
+  - github-collector-sa.yaml
+
+tests:
+  - it: should not render anything by default
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: deployment should render when enabled
+    template: github-collector-deployment.yaml
+    values:
+      - ./values_githubcollector.yaml
+    asserts:
+      - isKind:
+          of: Deployment
+      - hasDocuments:
+          count: 1
+      - equal:
+          path: metadata.name
+          value: github-collector
+
+  - it: should run the guaccollect github sub command
+    template: github-collector-deployment.yaml
+    values:
+      - ./values_githubcollector.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].command
+          value:
+            - sh
+            - -c
+            - /opt/guac/guaccollect github
+
+  - it: should read GITHUB_TOKEN from a secret
+    template: github-collector-deployment.yaml
+    values:
+      - ./values_githubcollector.yaml
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: GITHUB_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: github-token
+                key: token
+
+  - it: should use the dedicated service account
+    template: github-collector-deployment.yaml
+    values:
+      - ./values_githubcollector.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.serviceAccountName
+          value: github-collector
+
+  - it: should create a service account when enabled
+    template: github-collector-sa.yaml
+    values:
+      - ./values_githubcollector.yaml
+    asserts:
+      - isKind:
+          of: ServiceAccount
+      - equal:
+          path: metadata.name
+          value: github-collector
+
+  - it: should not create a service account when serviceAccount.create is false
+    template: github-collector-sa.yaml
+    values:
+      - ./values_githubcollector.yaml
+    set:
+      guac.githubCollector.serviceAccount.create: false
+    asserts:
+      - hasDocuments:
+          count: 0
